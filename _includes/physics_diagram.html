@@ -1,0 +1,142 @@
+{% case include.diagram %}
+{% when 'mpi-dps' %}
+<svg class="physics-svg physics-svg-mpi" viewBox="0 0 360 170" fill="none" aria-hidden="true">
+  <!-- Transverse impact plane & coordinate grid -->
+  <ellipse cx="180" cy="85" rx="44" ry="66" class="svg-grid-stroke svg-dash-subtle" stroke-width="1" />
+  <ellipse cx="180" cy="85" rx="22" ry="38" class="svg-grid-stroke" stroke-width="0.8" stroke-opacity="0.6" />
+  <line x1="20" y1="85" x2="340" y2="85" class="svg-grid-stroke" stroke-width="0.75" stroke-dasharray="3 4" />
+  <!-- Incoming proton beams / wavepackets -->
+  <ellipse cx="44" cy="85" rx="18" ry="34" class="svg-ink-stroke" stroke-width="1.2" stroke-opacity="0.45" />
+  <ellipse cx="316" cy="85" rx="18" ry="34" class="svg-ink-stroke" stroke-width="1.2" stroke-opacity="0.45" />
+  <path d="M 48 64 L 166 64" class="svg-cyan-stroke" stroke-width="1.2" stroke-opacity="0.7" />
+  <path d="M 312 64 L 166 64" class="svg-cyan-stroke" stroke-width="1.2" stroke-opacity="0.7" />
+  <path d="M 48 106 L 194 106" class="svg-amber-stroke" stroke-width="1.2" stroke-opacity="0.7" />
+  <path d="M 312 106 L 194 106" class="svg-amber-stroke" stroke-width="1.2" stroke-opacity="0.7" />
+  <!-- Transverse parton separation b_perp -->
+  <line x1="166" y1="64" x2="194" y2="106" class="svg-ink-stroke" stroke-width="1.25" stroke-dasharray="3 3" />
+  <text x="187" y="88" class="svg-mono-label">b&#8869;</text>
+  <!-- Hard scattering 1 outgoing curved tracks (cyan) -->
+  <path d="M 166 64 C 142 36, 114 22, 76 16" class="svg-cyan-stroke svg-track-animated" stroke-width="1.7" stroke-linecap="round" />
+  <path d="M 166 64 C 194 34, 224 22, 268 18" class="svg-cyan-stroke svg-track-animated" stroke-width="1.7" stroke-linecap="round" />
+  <path d="M 166 64 C 162 42, 168 24, 182 10" class="svg-cyan-stroke" stroke-width="1.15" stroke-opacity="0.6" stroke-linecap="round" />
+  <!-- Hard scattering 2 outgoing curved tracks (amber) -->
+  <path d="M 194 106 C 162 134, 132 146, 90 154" class="svg-amber-stroke svg-track-animated" stroke-width="1.7" stroke-linecap="round" />
+  <path d="M 194 106 C 228 134, 258 144, 296 150" class="svg-amber-stroke svg-track-animated" stroke-width="1.7" stroke-linecap="round" />
+  <path d="M 194 106 C 204 128, 198 148, 186 162" class="svg-amber-stroke" stroke-width="1.15" stroke-opacity="0.6" stroke-linecap="round" />
+  <!-- Vertices -->
+  <circle cx="166" cy="64" r="9" class="svg-cyan-soft-fill svg-vertex-pulse" />
+  <circle cx="166" cy="64" r="3.5" class="svg-cyan-fill" />
+  <circle cx="194" cy="106" r="9" class="svg-amber-soft-fill svg-vertex-pulse" />
+  <circle cx="194" cy="106" r="3.5" class="svg-amber-fill" />
+  <text x="16" y="22" class="svg-mono-label">p(x&#8321;, b&#8321;)</text>
+  <text x="292" y="22" class="svg-mono-label">p(x&#8322;, b&#8322;)</text>
+</svg>
+
+{% when 'exotic-hadrons' %}
+<svg class="physics-svg physics-svg-exotic" viewBox="0 0 360 170" fill="none" aria-hidden="true">
+  <!-- Detector / phase-space rings -->
+  <circle cx="122" cy="85" r="72" class="svg-grid-stroke svg-dash-subtle" stroke-width="0.9" />
+  <circle cx="122" cy="85" r="46" class="svg-grid-stroke" stroke-width="0.8" stroke-opacity="0.6" />
+  <!-- Tetraquark bound cluster core -->
+  <path d="M 102 65 Q 122 52 142 65 Q 154 85 142 105 Q 122 118 102 105 Q 90 85 102 65 Z" class="svg-cyan-soft-fill svg-cyan-stroke" stroke-width="1" stroke-dasharray="3 3" />
+  <!-- Flux / gluon exchange lines inside cluster -->
+  <line x1="102" y1="65" x2="142" y2="105" class="svg-ink-stroke" stroke-width="1" stroke-opacity="0.45" />
+  <line x1="142" y1="65" x2="102" y2="105" class="svg-ink-stroke" stroke-width="1" stroke-opacity="0.45" />
+  <line x1="102" y1="65" x2="142" y2="65" class="svg-cyan-stroke" stroke-width="1.2" stroke-opacity="0.7" />
+  <line x1="102" y1="105" x2="142" y2="105" class="svg-amber-stroke" stroke-width="1.2" stroke-opacity="0.7" />
+  <!-- Outgoing Monte Carlo hadronization / decay jet fan -->
+  <path d="M 142 65 C 194 48, 250 32, 326 24" class="svg-cyan-stroke svg-track-animated" stroke-width="1.65" stroke-linecap="round" />
+  <path d="M 142 65 C 204 62, 268 58, 338 66" class="svg-cyan-stroke" stroke-width="1.25" stroke-opacity="0.75" stroke-linecap="round" />
+  <path d="M 142 105 C 204 108, 270 118, 336 104" class="svg-amber-stroke svg-track-animated" stroke-width="1.65" stroke-linecap="round" />
+  <path d="M 142 105 C 198 128, 256 144, 320 152" class="svg-amber-stroke" stroke-width="1.25" stroke-opacity="0.75" stroke-linecap="round" />
+  <path d="M 102 65 C 74 44, 48 34, 22 30" class="svg-ink-stroke" stroke-width="1" stroke-opacity="0.45" stroke-dasharray="4 3" />
+  <path d="M 102 105 C 74 126, 48 136, 22 140" class="svg-ink-stroke" stroke-width="1" stroke-opacity="0.45" stroke-dasharray="4 3" />
+  <!-- Calorimeter / MC hit blocks on right -->
+  <rect x="328" y="18" width="12" height="12" rx="2" class="svg-cyan-soft-fill svg-cyan-stroke" stroke-width="1" />
+  <rect x="336" y="60" width="10" height="12" rx="2" class="svg-cyan-soft-fill svg-cyan-stroke" stroke-width="1" />
+  <rect x="334" y="98" width="12" height="12" rx="2" class="svg-amber-soft-fill svg-amber-stroke" stroke-width="1" />
+  <rect x="318" y="146" width="12" height="10" rx="2" class="svg-amber-soft-fill svg-amber-stroke" stroke-width="1" />
+  <!-- Quark nodes -->
+  <circle cx="102" cy="65" r="5" class="svg-cyan-fill" />
+  <circle cx="142" cy="65" r="5" class="svg-cyan-fill" />
+  <circle cx="102" cy="105" r="5" class="svg-amber-fill" />
+  <circle cx="142" cy="105" r="5" class="svg-amber-fill" />
+  <text x="18" y="20" class="svg-mono-label">MC // T&#x209C;&#x209B;</text>
+  <text x="278" y="16" class="svg-mono-label">HADRONIZATION</text>
+</svg>
+
+{% when 'cepc-detector' %}
+<svg class="physics-svg physics-svg-cepc" viewBox="0 0 360 170" fill="none" aria-hidden="true">
+  <!-- r-phi barrel detector cross-section centered at (180, 85) -->
+  <!-- Radial grid spokes -->
+  <line x1="180" y1="6" x2="180" y2="164" class="svg-grid-stroke" stroke-width="0.7" />
+  <line x1="101" y1="85" x2="259" y2="85" class="svg-grid-stroke" stroke-width="0.7" />
+  <line x1="124" y1="29" x2="236" y2="141" class="svg-grid-stroke" stroke-width="0.6" />
+  <line x1="236" y1="29" x2="124" y2="141" class="svg-grid-stroke" stroke-width="0.6" />
+  <!-- Segmented outer calorimeter ring -->
+  <circle cx="180" cy="85" r="74" class="svg-ink-stroke" stroke-width="1" stroke-opacity="0.35" />
+  <circle cx="180" cy="85" r="64" class="svg-grid-stroke" stroke-width="9" stroke-dasharray="14 4" stroke-opacity="0.55" />
+  <!-- Active calorimeter energy deposits -->
+  <path d="M 237 44 A 69 69 0 0 1 248 68" class="svg-cyan-stroke" stroke-width="9" stroke-linecap="butt" />
+  <path d="M 122 126 A 69 69 0 0 1 112 102" class="svg-amber-stroke" stroke-width="9" stroke-linecap="butt" />
+  <path d="M 218 27 A 69 69 0 0 1 234 40" class="svg-amber-stroke" stroke-width="6" stroke-opacity="0.75" />
+  <!-- TPC drift & vertex silicon layers -->
+  <circle cx="180" cy="85" r="46" class="svg-cyan-stroke" stroke-width="1" stroke-dasharray="4 3" stroke-opacity="0.65" />
+  <circle cx="180" cy="85" r="30" class="svg-grid-stroke" stroke-width="1" />
+  <circle cx="180" cy="85" r="14" class="svg-ink-stroke" stroke-width="1.1" stroke-opacity="0.55" />
+  <!-- Curved tracks in B-field -->
+  <path d="M 180 85 Q 214 70 242 54" class="svg-cyan-stroke svg-track-animated" stroke-width="1.8" stroke-linecap="round" />
+  <path d="M 180 85 Q 202 52 225 32" class="svg-amber-stroke svg-track-animated" stroke-width="1.5" stroke-linecap="round" />
+  <path d="M 180 85 Q 146 102 117 116" class="svg-amber-stroke svg-track-animated" stroke-width="1.8" stroke-linecap="round" />
+  <path d="M 180 85 Q 162 122 138 144" class="svg-cyan-stroke" stroke-width="1.2" stroke-opacity="0.65" stroke-linecap="round" />
+  <!-- Interaction point -->
+  <circle cx="180" cy="85" r="5" class="svg-cyan-soft-fill svg-vertex-pulse" />
+  <circle cx="180" cy="85" r="2.5" class="svg-cyan-fill" />
+  <text x="16" y="22" class="svg-mono-label">r&#8211;&#966; // BARREL</text>
+  <text x="274" y="156" class="svg-mono-label">ECAL / HCAL</text>
+</svg>
+
+{% when 'holographic-qft' %}
+<svg class="physics-svg physics-svg-ads" viewBox="0 0 360 170" fill="none" aria-hidden="true">
+  <!-- Poincare disk / AdS boundary -->
+  <circle cx="180" cy="85" r="72" class="svg-ink-stroke" stroke-width="1.2" stroke-opacity="0.45" />
+  <!-- Subtle hyperbolic bulk geodesics -->
+  <path d="M 110 70 Q 180 96 250 70" class="svg-grid-stroke" stroke-width="0.8" />
+  <path d="M 116 116 Q 180 96 244 116" class="svg-grid-stroke" stroke-width="0.8" />
+  <path d="M 142 24 Q 178 85 142 146" class="svg-grid-stroke" stroke-width="0.8" />
+  <path d="M 218 24 Q 182 85 218 146" class="svg-grid-stroke" stroke-width="0.8" />
+  <!-- Entanglement wedge shading between boundary A and RT surface -->
+  <path d="M 129 34 A 72 72 0 0 1 231 34 Q 180 98 129 34 Z" class="svg-cyan-soft-fill" />
+  <!-- Boundary subregion A -->
+  <path d="M 129 34 A 72 72 0 0 1 231 34" class="svg-cyan-stroke" stroke-width="3.2" stroke-linecap="round" />
+  <!-- Ryu-Takayanagi minimal surface gamma_A -->
+  <path d="M 129 34 Q 180 98 231 34" class="svg-amber-stroke svg-track-animated" stroke-width="2" stroke-linecap="round" />
+  <!-- Boundary endpoints -->
+  <circle cx="129" cy="34" r="3.5" class="svg-cyan-fill" />
+  <circle cx="231" cy="34" r="3.5" class="svg-cyan-fill" />
+  <circle cx="180" cy="66" r="2.5" class="svg-amber-fill svg-vertex-pulse" />
+  <text x="174" y="10" class="svg-mono-label">A</text>
+  <text x="170" y="82" class="svg-mono-label">&#947;&#8336;</text>
+  <text x="16" y="22" class="svg-mono-label">AdS / CFT</text>
+  <text x="272" y="156" class="svg-mono-label">S = Area / 4G</text>
+</svg>
+
+{% when 'hero-emblem' %}
+<svg class="emblem-svg" viewBox="0 0 220 220" fill="none" aria-hidden="true">
+  <circle cx="110" cy="110" r="98" class="svg-grid-stroke" stroke-width="1" stroke-dasharray="4 6" />
+  <circle cx="110" cy="110" r="82" class="svg-ink-stroke" stroke-width="1" stroke-opacity="0.25" />
+  <circle cx="110" cy="110" r="64" class="svg-cyan-stroke" stroke-width="1" stroke-opacity="0.35" stroke-dasharray="18 6" />
+  <!-- Cardinal ticks -->
+  <line x1="110" y1="6" x2="110" y2="18" class="svg-cyan-stroke" stroke-width="1.5" />
+  <line x1="110" y1="202" x2="110" y2="214" class="svg-cyan-stroke" stroke-width="1.5" />
+  <line x1="6" y1="110" x2="18" y2="110" class="svg-amber-stroke" stroke-width="1.5" />
+  <line x1="202" y1="110" x2="214" y2="110" class="svg-amber-stroke" stroke-width="1.5" />
+  <!-- Curved particle tracks intersecting the emblem -->
+  <path d="M 32 152 Q 86 102 184 54" class="svg-cyan-stroke svg-track-animated" stroke-width="1.5" stroke-opacity="0.8" />
+  <path d="M 46 58 Q 112 106 186 154" class="svg-amber-stroke svg-track-animated" stroke-width="1.5" stroke-opacity="0.8" />
+  <circle cx="110" cy="110" r="46" class="svg-surface-fill svg-ink-stroke" stroke-width="1" stroke-opacity="0.2" />
+  <circle cx="64" cy="126" r="2.5" class="svg-cyan-fill" />
+  <circle cx="158" cy="70" r="2.5" class="svg-cyan-fill" />
+  <circle cx="156" cy="134" r="2.5" class="svg-amber-fill" />
+</svg>
+{% endcase %}

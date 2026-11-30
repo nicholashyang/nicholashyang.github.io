@@ -21,15 +21,29 @@ jobs:
       - name: Fetch INSPIRE publications
         run: python3 tools/fetch_inspire_publications.py
 
-      - name: Commit updates
+      - name: Rebuild CV if publications changed
+        id: rebuild-cv
         run: |
           if git diff --quiet -- _data/publications.yml; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "No publication updates."
             exit 0
           fi
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+          pip install pyyaml
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            texlive-latex-base \
+            texlive-latex-recommended \
+            texlive-fonts-recommended \
+            lmodern
+          python3 tools/build_cv.py
 
+      - name: Commit updates
+        if: steps.rebuild-cv.outputs.changed == 'true'
+        run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add _data/publications.yml
-          git commit -m "Update INSPIRE publications"
+          git add _data/publications.yml cv/cv.tex assets/cv/Hao_Yang_CV.pdf
+          git commit -m "Update INSPIRE publications and rebuild CV"
           git push

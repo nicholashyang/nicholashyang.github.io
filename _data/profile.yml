@@ -1,12 +1,24 @@
 name: Hao Yang
 short_name: Hao
-role: PhD Student in High Energy Physics
+role: PhD Candidate in High Energy Physics
+affiliation: University of Liverpool · Xi'an Jiaotong-Liverpool University
+coordinates: "31.27°N, 120.74°E · SUZHOU / LIVERPOOL"
+eyebrow: "EVENT DISPLAY // HEP-PH · SUZHOU / LIVERPOOL"
 summary: >-
-  I am a PhD student in high energy physics. I have broad interests spanning physics, mathematics, and computer science. 
+  I investigate Multiple-Partonic Interactions (MPIs), Double Parton Scattering (DPS), and proton transverse structure through collider phenomenology and Monte Carlo simulations of exotic hadrons. Grounded in mathematical physics and quantum field theory, my work bridges theoretical modelling with future detector studies at the CEPC.
 email: hao.yang@liverpool.ac.uk
 location: Suzhou, China
 avatar_initials: HY
 avatar_image:
+highlights:
+  - label: Focus
+    value: MPIs & Double Parton Scattering
+  - label: Affiliation
+    value: University of Liverpool / XJTLU
+  - label: MSc
+    value: QFFF · Imperial College London
+  - label: Collaboration
+    value: CEPC Reference Detector
 links:
   - label: Email
     url: mailto:hao.yang@liverpool.ac.uk
@@ -15,4 +27,4 @@ links:
   - label: INSPIRE
     url: https://inspirehep.net/authors/2849855
   - label: CV
-    url: "#contact"
+    url: assets/cv/Hao_Yang_CV.pdf

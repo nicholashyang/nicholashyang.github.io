@@ -4,30 +4,28 @@ layout: null
 {% assign profile = site.data.profile %}
 {% assign enabled_modules = site.data.modules | where: "enabled", true %}
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta
       name="description"
-      content="{{ site.description | default: 'Hao Yang personal homepage' }}"
+      content="{{ site.description | default: profile.summary | escape }}"
     >
-    <title>{{ site.title }}</title>
+    <title>{{ site.title | default: profile.name }}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Merriweather:wght@400;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
       rel="stylesheet"
     >
     <script>
       (function () {
         try {
           var storedTheme = localStorage.getItem("theme");
-          var systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-          var theme = storedTheme || (systemDark ? "dark" : "light");
-          document.documentElement.dataset.theme = theme;
+          document.documentElement.dataset.theme = storedTheme || "dark";
         } catch (error) {
-          document.documentElement.dataset.theme = "light";
+          document.documentElement.dataset.theme = "dark";
         }
       })();
     </script>
@@ -36,75 +34,227 @@ layout: null
   <body>
     <a class="skip-link" href="#main">Skip to main content</a>
 
-    <div class="site-shell">
-      <aside class="profile-panel" aria-label="Profile">
-        <div class="profile-card">
-          <div class="avatar" aria-hidden="true">
-            {% if profile.avatar_image %}
-            <img src="{{ profile.avatar_image | relative_url }}" alt="">
-            {% else %}
-            <span>{{ profile.avatar_initials }}</span>
-            {% endif %}
-          </div>
-          <p class="name">{{ profile.name }}</p>
-          <p class="role">{{ profile.role }}</p>
-          <p class="summary">{{ profile.summary }}</p>
+    <div class="detector-backdrop" aria-hidden="true">
+      <div class="aurora aurora-cyan"></div>
+      <div class="aurora aurora-amber"></div>
+      <svg class="polar-grid" viewBox="0 0 1200 1200" preserveAspectRatio="xMidYMid slice" fill="none">
+        <g transform="translate(860, 260)">
+          <g class="polar-layer-far">
+            <circle r="620" class="polar-ring" />
+            <circle r="820" class="polar-ring polar-ring-dashed" />
+            <circle r="1040" class="polar-ring" />
+            <line x1="-950" y1="-548" x2="950" y2="548" class="polar-spoke polar-spoke-faint" />
+            <line x1="-548" y1="-950" x2="548" y2="950" class="polar-spoke polar-spoke-faint" />
+            <line x1="-950" y1="548" x2="950" y2="-548" class="polar-spoke polar-spoke-faint" />
+            <line x1="-548" y1="950" x2="548" y2="-950" class="polar-spoke polar-spoke-faint" />
+          </g>
+          <g class="polar-layer-near">
+            <circle r="140" class="polar-ring" />
+            <circle r="280" class="polar-ring" />
+            <circle r="440" class="polar-ring polar-ring-dashed" />
+            <line x1="-1100" y1="0" x2="1100" y2="0" class="polar-spoke" />
+            <line x1="0" y1="-1100" x2="0" y2="1100" class="polar-spoke" />
+            <line x1="-780" y1="-780" x2="780" y2="780" class="polar-spoke" />
+            <line x1="-780" y1="780" x2="780" y2="-780" class="polar-spoke" />
+            <line x1="-148" y1="0" x2="-132" y2="0" class="polar-spoke polar-cardinal" />
+            <line x1="132" y1="0" x2="148" y2="0" class="polar-spoke polar-cardinal" />
+            <line x1="0" y1="-148" x2="0" y2="-132" class="polar-spoke polar-cardinal" />
+            <line x1="0" y1="132" x2="0" y2="148" class="polar-spoke polar-cardinal" />
+          </g>
+        </g>
+      </svg>
+    </div>
 
-          <div class="profile-links" aria-label="Profile links">
-            {% for link in profile.links %}
-            <a href="{{ link.url }}" {% unless link.url contains 'mailto:' or link.url contains '#' %}target="_blank" rel="noreferrer"{% endunless %}>{{ link.label }}</a>
-            {% endfor %}
+    <div class="floating-controls">
+      <button
+        class="theme-toggle"
+        type="button"
+        aria-label="Switch to light lab blueprint mode"
+        aria-pressed="false"
+        title="Toggle dark / light mode"
+      >
+        <svg class="theme-svg theme-svg-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4.2" />
+          <path d="M12 2.5v2.2M12 19.3v2.2M4.93 4.93l1.55 1.55M17.52 17.52l1.55 1.55M2.5 12h2.2M19.3 12h2.2M4.93 19.07l1.55-1.55M17.52 6.48l1.55-1.55" />
+        </svg>
+        <svg class="theme-svg theme-svg-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20.35 14.55A8.5 8.5 0 0 1 9.45 3.65a8.5 8.5 0 1 0 10.9 10.9Z" />
+        </svg>
+      </button>
+    </div>
+
+    <nav class="edge-ruler" aria-label="Section ruler">
+      <div class="ruler-track">
+        <span class="ruler-progress-line" aria-hidden="true"></span>
+        <span class="ruler-needle" aria-hidden="true"></span>
+        <a href="#top" class="ruler-item is-active" data-section="top">
+          <span class="ruler-label">Overview</span>
+          <span class="ruler-index">00</span>
+          <span class="ruler-tick" aria-hidden="true"></span>
+        </a>
+        {% for module in enabled_modules %}
+          {% if module.nav %}
+          <span class="ruler-minor-group" aria-hidden="true">
+            <span class="ruler-minor"></span>
+            <span class="ruler-minor"></span>
+          </span>
+          <a href="#{{ module.id }}" class="ruler-item" data-section="{{ module.id }}">
+            <span class="ruler-label">{{ module.short_title | default: module.title }}</span>
+            <span class="ruler-index">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
+            <span class="ruler-tick" aria-hidden="true"></span>
+          </a>
+          {% endif %}
+        {% endfor %}
+      </div>
+      <div class="ruler-depth" aria-hidden="true">
+        <span class="ruler-depth-axis">z</span>
+        <span class="ruler-depth-val" id="ruler-depth-val">0.00</span>
+      </div>
+    </nav>
+
+    <div class="mobile-chapter-wrap">
+      <div class="mobile-chapter-menu" id="mobile-chapter-menu" hidden>
+        <a href="#top" class="mobile-chapter-link is-active" data-section="top">
+          <span class="mono-num">00</span>
+          <span>Overview</span>
+        </a>
+        {% for module in enabled_modules %}
+          {% if module.nav %}
+          <a href="#{{ module.id }}" class="mobile-chapter-link" data-section="{{ module.id }}">
+            <span class="mono-num">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
+            <span>{{ module.short_title | default: module.title }}</span>
+          </a>
+          {% endif %}
+        {% endfor %}
+      </div>
+      <button
+        class="mobile-chapter-pill"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobile-chapter-menu"
+        aria-label="Open section navigation"
+      >
+        <span class="pill-dot" aria-hidden="true"></span>
+        <span class="pill-current" id="mobile-pill-current">00 · Overview</span>
+        <svg class="pill-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M4 10l4-4 4 4" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
+    </div>
+
+    <main id="main">
+      <section class="hero" id="top" aria-labelledby="hero-name">
+        <div class="hero-telemetry">
+          <span class="status-badge">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>{{ profile.eyebrow | default: "EVENT DISPLAY // HEP-PH" }}</span>
+          </span>
+          {% if profile.coordinates %}
+          <span class="hero-coords">{{ profile.coordinates }}</span>
+          {% endif %}
+        </div>
+
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <h1 id="hero-name">{{ profile.name }}</h1>
+            <p class="hero-role">{{ profile.role }}</p>
+            {% if profile.affiliation %}
+            <p class="hero-affiliation">{{ profile.affiliation }}</p>
+            {% endif %}
+            <p class="hero-summary">{{ profile.summary }}</p>
+
+            <div class="hero-actions" aria-label="Profile links">
+              {% for link in profile.links %}
+              <a
+                class="action-pill{% if forloop.first %} action-pill-primary{% endif %}"
+                href="{{ link.url }}"
+                {% unless link.url contains 'mailto:' or link.url contains '#' %}target="_blank" rel="noreferrer"{% endunless %}
+              >
+                <span>{{ link.label }}</span>
+                {% unless link.url contains 'mailto:' or link.url contains '#' %}
+                <span class="arrow" aria-hidden="true">↗</span>
+                {% endunless %}
+              </a>
+              {% endfor %}
+            </div>
+          </div>
+
+          <div class="hero-emblem-wrap" aria-hidden="true">
+            <div class="hero-emblem">
+              {% include physics_diagram.html diagram='hero-emblem' %}
+              <div class="emblem-core">
+                {% if profile.avatar_image %}
+                <img src="{{ profile.avatar_image | relative_url }}" alt="{{ profile.name }}">
+                {% else %}
+                <span class="emblem-initials">{{ profile.avatar_initials | default: "HY" }}</span>
+                {% endif %}
+              </div>
+              <span class="emblem-tag emblem-tag-top">r–φ</span>
+              <span class="emblem-tag emblem-tag-bottom">√s</span>
+            </div>
           </div>
         </div>
 
-        <nav class="side-nav" aria-label="Page navigation">
-          {% for module in enabled_modules %}
-            {% if module.nav %}
-            <a href="#{{ module.id }}">
-              <span class="side-nav-label">{{ module.title }}</span>
-            </a>
-            {% endif %}
+        {% if profile.highlights %}
+        <dl class="hero-highlights">
+          {% for item in profile.highlights %}
+          <div class="highlight-cell">
+            <dt>{{ item.label }}</dt>
+            <dd>{{ item.value }}</dd>
+          </div>
           {% endfor %}
-        </nav>
-      </aside>
+        </dl>
+        {% endif %}
+      </section>
 
-      <div class="content-panel">
-        <header class="topbar">
-          <button class="menu-button" type="button" aria-expanded="false" aria-controls="mobile-nav">
-            <span></span>
-            <span></span>
-            <span></span>
-            <span class="sr-only">Open navigation</span>
-          </button>
-          <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
-            <span class="theme-icon theme-icon-moon" aria-hidden="true"></span>
-            <span class="theme-icon theme-icon-sun" aria-hidden="true"></span>
+      {% for module in enabled_modules %}
+        {% include module.html module=module number=forloop.index %}
+      {% endfor %}
+
+      <footer class="site-footer">
+        <div class="footer-left">
+          <span class="footer-mark">{{ profile.name }}</span>
+          <span class="footer-sep" aria-hidden="true">·</span>
+          <span>{{ profile.location }}</span>
+        </div>
+        <div class="footer-right">
+          <span>Synced with INSPIRE-HEP</span>
+          <a href="#top" class="back-to-top">↑ Top</a>
+        </div>
+      </footer>
+    </main>
+
+    <div class="sim-modal" id="sim-lab-modal" role="dialog" aria-modal="true" aria-labelledby="sim-modal-title" hidden>
+      <div class="sim-modal-dialog glass-card">
+        <header class="sim-modal-header">
+          <div>
+            <p class="mono-code" id="sim-modal-code"></p>
+            <h3 id="sim-modal-title"></h3>
+          </div>
+          <button type="button" class="sim-modal-close" aria-label="Close Lab View">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <path d="M5 5l10 10M15 5L5 15" />
+            </svg>
           </button>
         </header>
-
-        <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
-          {% for module in enabled_modules %}
-            {% if module.nav %}
-            <a href="#{{ module.id }}">{{ module.title }}</a>
-            {% endif %}
-          {% endfor %}
-        </nav>
-
-        <main id="main">
-          <section class="hero" id="top" aria-labelledby="intro-title">
-            <div class="hero-copy">
-              <h1 id="intro-title">Hi, I’m <span>{{ profile.short_name }}</span>.</h1>
-              <p>{{ profile.summary }}</p>
+        <div class="sim-modal-stage">
+          <canvas class="sim-canvas" aria-hidden="true"></canvas>
+          <div class="sim-hud">
+            <div class="sim-hud-top">
+              <span class="sim-readout" data-sim-readout></span>
             </div>
-          </section>
-
-          {% for module in enabled_modules %}
-            {% include module.html module=module number=forloop.index %}
-          {% endfor %}
-        </main>
+            <div class="sim-hud-bottom">
+              <span class="sim-hint" data-sim-hint></span>
+            </div>
+          </div>
+        </div>
+        <footer class="sim-modal-footer">
+          <div class="sim-modal-controls" data-sim-controls></div>
+        </footer>
       </div>
     </div>
 
     <script src="{{ '/script.js' | relative_url }}"></script>
+    <script src="{{ '/assets/js/physics-sim.js' | relative_url }}"></script>
   </body>
 </html>

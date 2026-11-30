@@ -1,0 +1,19 @@
+website: https://nicholashyang.github.io
+website_label: nicholashyang.github.io
+orcid: 0009-0006-5637-349X
+author_highlight: Yang, Hao
+include_summary: true
+skills:
+  - category: Programming
+    items: Python, C++, Fortran, Bash
+  - category: HEP & Simulation
+    items: PYTHIA 8, MadGraph5_aMC@NLO, HELAC-Onia
+  - category: Tools & Publishing
+    items: LaTeX, Git, GitHub Actions, Linux
+languages: Mandarin Chinese (Native), English (Professional)
+output_tex: cv/cv.tex
+output_pdf: assets/cv/Hao_Yang_CV.pdf
+# references:
+#   - name: Prof. Example
+#     affiliation: University of Liverpool
+#     email: example@liverpool.ac.uk

@@ -4,63 +4,102 @@
 {% if module.source %}
   {% assign module_items = site.data[module.source] %}
 {% endif %}
+{% assign num_label = number | prepend: '0' | slice: -2, 2 %}
+
 <section class="module module-{{ module.type }}" id="{{ module.id }}" aria-labelledby="{{ module.id }}-title">
-  <div class="module-heading">
-    <p>{{ number | prepend: '0' | slice: -2, 2 }}</p>
-    <h2 id="{{ module.id }}-title">{{ module.title }}</h2>
-    {% if module.intro %}
-    <span>{{ module.intro }}</span>
-    {% endif %}
-  </div>
+  <header class="module-header">
+    <div class="module-kicker">
+      <span class="module-num">{{ num_label }}</span>
+      <span class="module-rule" aria-hidden="true"></span>
+    </div>
+    <div class="module-title-row">
+      <h2 id="{{ module.id }}-title">{{ module.title }}</h2>
+      {% if module.intro %}
+      <p class="module-intro">{{ module.intro }}</p>
+      {% endif %}
+    </div>
+  </header>
 
-  <div class="module-content">
+  <div class="module-body">
     {% case module.type %}
-    {% when 'prose' %}
-      <div class="prose">
-        {% for paragraph in module.body %}
-        <p>{{ paragraph }}</p>
-        {% endfor %}
-      </div>
 
-    {% when 'timeline' %}
-      <div class="timeline">
+    {% when 'research' %}
+      <div class="research-bento">
         {% for item in module_items %}
-        <article class="timeline-item">
-          <div>
-            {% if item.date %}<span class="period">{{ item.date }}</span>{% endif %}
-            <h3>{{ item.title }}</h3>
+        <article class="glass-card research-card">
+          <div
+            class="research-visual"
+            data-sim="{{ item.diagram }}"
+            data-sim-title="{{ item.title | escape }}"
+            data-sim-code="{{ item.code | escape }}"
+          >
+            <div class="sim-fallback">
+              {% include physics_diagram.html diagram=item.diagram %}
+            </div>
+            <canvas class="sim-canvas" aria-hidden="true"></canvas>
+            <div class="sim-hud">
+              <div class="sim-hud-top">
+                <span class="sim-readout" data-sim-readout>{{ item.code }}</span>
+                <button
+                  type="button"
+                  class="sim-expand-btn"
+                  aria-label="Expand {{ item.title | escape }} simulation"
+                  title="Expand Lab View"
+                >
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M10 2.5h3.5V6M6 13.5H2.5V10M13.5 2.5L9.2 6.8M2.5 13.5l4.3-4.3" />
+                  </svg>
+                </button>
+              </div>
+              <div class="sim-hud-bottom">
+                <span class="sim-hint" data-sim-hint>INTERACTIVE</span>
+              </div>
+            </div>
           </div>
-          {% if item.meta or item.location %}
-          <p>
-            {{ item.meta }}{% if item.meta and item.location %} · {% endif %}{{ item.location }}
-          </p>
-          {% endif %}
-          {% if item.details %}
-          <ul class="detail-list">
-            {% for detail in item.details %}
-            <li>{{ detail }}</li>
-            {% endfor %}
-          </ul>
-          {% endif %}
+          <div class="research-copy">
+            {% if item.code %}<p class="mono-code">{{ item.code }}</p>{% endif %}
+            <h3>{{ item.title }}</h3>
+            {% if item.summary %}<p>{{ item.summary }}</p>{% endif %}
+            {% if item.tags %}
+            <ul class="tag-list" aria-label="Topics">
+              {% for tag in item.tags %}
+              <li>{{ tag }}</li>
+              {% endfor %}
+            </ul>
+            {% endif %}
+          </div>
         </article>
         {% endfor %}
       </div>
 
-    {% when 'cards' %}
+    {% when 'publications' %}
       {% if module_items.size > 0 %}
-      <div class="item-list">
+      <div class="pub-list">
         {% for item in module_items %}
-        <article class="paper-card">
-          {% if item.date or item.meta %}
-          <p class="meta">{{ item.date }}{% if item.date and item.meta %} · {% endif %}{{ item.meta }}</p>
-          {% endif %}
+        {% assign meta_parts = item.meta | split: ' · ' %}
+        <article class="glass-card pub-card">
+          <div class="pub-telemetry">
+            {% if item.date %}<span class="pill pill-year">{{ item.date }}</span>{% endif %}
+            {% if meta_parts[0] %}<span class="pill pill-venue">{{ meta_parts[0] }}</span>{% endif %}
+            {% if meta_parts[1] %}
+              {% if meta_parts[1] contains '0 citations' %}
+              <span class="pill pill-muted">{{ meta_parts[1] }}</span>
+              {% else %}
+              <span class="pill pill-amber">{{ meta_parts[1] }}</span>
+              {% endif %}
+            {% endif %}
+          </div>
           <h3>{{ item.title }}</h3>
-          {% if item.location %}<p>{{ item.location }}</p>{% endif %}
-          {% if item.summary %}<p>{{ item.summary }}</p>{% endif %}
+          {% if item.summary %}
+          <p class="pub-authors">{{ item.summary | escape | replace: 'Yang, Hao', '<mark class="author-self">Yang, Hao</mark>' }}</p>
+          {% endif %}
           {% if item.links %}
           <div class="item-actions">
             {% for link in item.links %}
-            <a href="{{ link.url }}" target="_blank" rel="noreferrer">{{ link.label }}</a>
+            <a class="link-chip" href="{{ link.url }}" target="_blank" rel="noreferrer">
+              <span>{{ link.label }}</span>
+              <span class="arrow" aria-hidden="true">↗</span>
+            </a>
             {% endfor %}
           </div>
           {% endif %}
@@ -68,31 +107,213 @@
         {% endfor %}
       </div>
       {% else %}
-      <div class="prose">
+      <div class="glass-card empty-card">
+        <p><em>{{ module.empty | default: 'More soon.' }}</em></p>
+      </div>
+      {% endif %}
+
+    {% when 'talks' %}
+      {% if module_items.size > 0 %}
+      <div class="talks-grid">
+        {% for item in module_items %}
+        <article class="glass-card talk-card">
+          <div class="talk-meta">
+            {% if item.date %}<span class="mono-date">{{ item.date }}</span>{% endif %}
+            {% if item.meta %}<span class="pill pill-cyan">{{ item.meta }}</span>{% endif %}
+          </div>
+          <h3>{{ item.title }}</h3>
+          {% if item.location %}<p class="talk-location">{{ item.location }}</p>{% endif %}
+          {% if item.links %}
+          <div class="item-actions">
+            {% for link in item.links %}
+            <a class="link-chip" href="{{ link.url }}" target="_blank" rel="noreferrer">
+              <span>{{ link.label }}</span>
+              <span class="arrow" aria-hidden="true">↗</span>
+            </a>
+            {% endfor %}
+          </div>
+          {% endif %}
+        </article>
+        {% endfor %}
+      </div>
+      {% endif %}
+
+    {% when 'timeline' %}
+      <div class="timeline" data-scroll-timeline>
+        <span class="timeline-beam" aria-hidden="true"></span>
+        {% for item in module_items %}
+        <article class="timeline-item">
+          <span class="timeline-node" aria-hidden="true"></span>
+          <div class="timeline-card glass-card">
+            <div class="timeline-top">
+              {% if item.date %}<span class="period">{{ item.date }}</span>{% endif %}
+              {% if item.location %}<span class="timeline-loc">{{ item.location }}</span>{% endif %}
+            </div>
+            <h3>{{ item.title }}</h3>
+            {% if item.meta %}<p class="timeline-meta">{{ item.meta }}</p>{% endif %}
+            {% if item.details %}
+            <ul class="detail-list">
+              {% for detail in item.details %}
+              {% if detail contains ': ' %}
+                {% assign parts = detail | split: ': ' %}
+                {% assign prefix = parts[0] %}
+                {% assign rest = detail | remove_first: prefix | remove_first: ': ' %}
+                <li><span class="detail-key">{{ prefix }}:</span> {{ rest }}</li>
+              {% else %}
+                <li>{{ detail }}</li>
+              {% endif %}
+              {% endfor %}
+            </ul>
+            {% endif %}
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+
+    {% when 'tabs' %}
+      <div class="console-tabs" data-tabs>
+        <div class="console-tablist" role="tablist" aria-label="{{ module.title }}">
+          {% for group in module.groups %}
+          <button
+            type="button"
+            role="tab"
+            class="console-tab{% if forloop.first %} is-active{% endif %}"
+            id="tab-{{ group.id }}"
+            aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+            aria-controls="panel-{{ group.id }}"
+            tabindex="{% if forloop.first %}0{% else %}-1{% endif %}"
+          >
+            <span class="tab-label">{{ group.label }}</span>
+            <span class="tab-count">{{ group.items.size }}</span>
+          </button>
+          {% endfor %}
+        </div>
+
+        <div class="console-panels">
+          {% for group in module.groups %}
+          <div
+            role="tabpanel"
+            class="console-panel"
+            id="panel-{{ group.id }}"
+            aria-labelledby="tab-{{ group.id }}"
+            {% unless forloop.first %}hidden{% endunless %}
+          >
+            {% if group.layout == 'timeline-compact' %}
+              <div class="compact-timeline">
+                {% for item in group.items %}
+                <article class="glass-card compact-row">
+                  <div class="compact-row-date">
+                    {% if item.date %}<span class="mono-date">{{ item.date }}</span>{% endif %}
+                    {% if item.location %}<span class="compact-loc">{{ item.location }}</span>{% endif %}
+                  </div>
+                  <div class="compact-row-main">
+                    <h3>{{ item.title }}</h3>
+                    {% if item.meta %}<p>{{ item.meta }}</p>{% endif %}
+                  </div>
+                </article>
+                {% endfor %}
+              </div>
+            {% elsif group.layout == 'grid' %}
+              <div class="console-grid">
+                {% for item in group.items %}
+                <article class="glass-card console-card">
+                  {% if item.date %}<span class="mono-date">{{ item.date }}</span>{% endif %}
+                  <h3>{{ item.title }}</h3>
+                  {% if item.meta %}<p>{{ item.meta }}</p>{% endif %}
+                </article>
+                {% endfor %}
+              </div>
+            {% else %}
+              <div class="console-compact">
+                {% for item in group.items %}
+                <article class="glass-card compact-badge-row">
+                  {% if item.date %}<span class="pill pill-amber-soft">{{ item.date }}</span>{% endif %}
+                  <strong>{{ item.title }}</strong>
+                  {% if item.summary %}<p>{{ item.summary }}</p>{% endif %}
+                </article>
+                {% endfor %}
+              </div>
+            {% endif %}
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+
+    {% when 'contact' %}
+      <div class="glass-card contact-card">
+        <div class="contact-content">
+          <p class="mono-code">SIGNAL // COLLABORATION</p>
+          <h3>{{ module.headline | default: module.intro }}</h3>
+          {% if site.data.profile.email %}
+          <div class="email-copy-row">
+            <code class="email-display">{{ site.data.profile.email }}</code>
+            <button type="button" class="copy-btn" data-copy-email="{{ site.data.profile.email }}">
+              Copy Email
+            </button>
+          </div>
+          {% endif %}
+        </div>
+        <div class="contact-links">
+          {% for link in module.links %}
+          <a
+            class="action-pill{% if forloop.first %} action-pill-primary{% endif %}"
+            href="{{ link.url }}"
+            {% unless link.url contains 'mailto:' or link.url contains '#' %}target="_blank" rel="noreferrer"{% endunless %}
+          >
+            <span>{{ link.label }}</span>
+            {% unless link.url contains 'mailto:' or link.url contains '#' %}
+            <span class="arrow" aria-hidden="true">↗</span>
+            {% endunless %}
+          </a>
+          {% endfor %}
+        </div>
+      </div>
+
+    {% when 'prose' %}
+      <div class="prose glass-card">
+        {% for paragraph in module.body %}
+        <p>{{ paragraph }}</p>
+        {% endfor %}
+      </div>
+
+    {% when 'cards' %}
+      {% if module_items.size > 0 %}
+      <div class="talks-grid">
+        {% for item in module_items %}
+        <article class="glass-card talk-card">
+          {% if item.date or item.meta %}
+          <p class="mono-date">{{ item.date }}{% if item.date and item.meta %} · {% endif %}{{ item.meta }}</p>
+          {% endif %}
+          <h3>{{ item.title }}</h3>
+          {% if item.location %}<p class="talk-location">{{ item.location }}</p>{% endif %}
+          {% if item.summary %}<p>{{ item.summary }}</p>{% endif %}
+          {% if item.links %}
+          <div class="item-actions">
+            {% for link in item.links %}
+            <a class="link-chip" href="{{ link.url }}" target="_blank" rel="noreferrer">{{ link.label }} ↗</a>
+            {% endfor %}
+          </div>
+          {% endif %}
+        </article>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="glass-card empty-card">
         <p><em>{{ module.empty | default: 'More soon.' }}</em></p>
       </div>
       {% endif %}
 
     {% when 'compact' %}
-      <div class="compact-list">
+      <div class="console-compact">
         {% for item in module_items %}
-        <article class="compact-item">
-          {% if item.date %}<span>{{ item.date }}</span>{% endif %}
+        <article class="glass-card compact-badge-row">
+          {% if item.date %}<span class="pill pill-amber-soft">{{ item.date }}</span>{% endif %}
           <strong>{{ item.title }}</strong>
           {% if item.summary %}<p>{{ item.summary }}</p>{% endif %}
         </article>
         {% endfor %}
       </div>
 
-    {% when 'contact' %}
-      <div class="contact-card">
-        <h3>{{ module.intro }}</h3>
-        <div class="contact-links">
-          {% for link in module.links %}
-          <a href="{{ link.url }}" {% unless link.url contains 'mailto:' or link.url contains '#' %}target="_blank" rel="noreferrer"{% endunless %}>{{ link.label }}</a>
-          {% endfor %}
-        </div>
-      </div>
     {% endcase %}
   </div>
 </section>
