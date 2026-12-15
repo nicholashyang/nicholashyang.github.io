@@ -1,0 +1,50 @@
+<section class="physics-story" id="chapters" aria-labelledby="physics-title">
+  <h2 id="physics-title" class="sr-only">Collider physics timeline</h2>
+  <nav class="physics-nav" aria-label="Physics chapters">
+    <a href="#physics-lagrangian">Lagrangian</a>
+    <a href="#physics-diagram">Feynman diagrams</a>
+    <a href="#physics-monte-carlo">Monte Carlo</a>
+    <a href="#physics-observables">Detector observables</a>
+    <a href="#physics-analysis">Data analysis</a>
+  </nav>
+  <div class="physics-chapters">
+    <article class="physics-chapter" id="physics-lagrangian" data-graphic="Perspective view of an illustrative field component and the quark and antiquark entering the interaction">
+      <h3><span aria-hidden="true">01</span> Lagrangian</h3>
+      <math display="block" aria-label="L interaction equals minus e A sub mu J superscript mu sub e m">
+        <msub><mi>ℒ</mi><mtext>int</mtext></msub><mo>=</mo><mo>−</mo><mi>e</mi>
+        <msub><mi>A</mi><mi>μ</mi></msub><msubsup><mi>J</mi><mtext>em</mtext><mi>μ</mi></msubsup>
+      </math>
+    </article>
+    <article class="physics-chapter" id="physics-diagram" data-graphic="Leading-order Drell–Yan diagram showing a quark and antiquark annihilating via a virtual photon to a muon pair">
+      <h3><span aria-hidden="true">02</span> Feynman diagrams</h3>
+      <math display="block" aria-label="quark antiquark to virtual photon to muon antimuon">
+        <mi>q</mi><mi mathvariant="italic">q̄</mi><mo>→</mo>
+        <msup><mi>γ</mi><mo>∗</mo></msup><mo>→</mo>
+        <msup><mi>μ</mi><mo>−</mo></msup><msup><mi>μ</mi><mo>+</mo></msup>
+      </math>
+    </article>
+    <article class="physics-chapter" id="physics-monte-carlo" data-graphic="Toy Monte Carlo histogram of single-muon transverse momentum at a fixed dimuon mass of 20 GeV">
+      <h3><span aria-hidden="true">03</span> Monte Carlo</h3>
+      <math display="block" aria-label="d P over d cosine theta is proportional to one plus cosine squared theta">
+        <mfrac><mrow><mi>d</mi><mi>P</mi></mrow><mrow><mi>d</mi><mo>(</mo><mi>cos</mi><mi>θ</mi><mo>)</mo></mrow></mfrac>
+        <mo>∝</mo><mn>1</mn><mo>+</mo><msup><mi>cos</mi><mn>2</mn></msup><mi>θ</mi>
+      </math>
+      <div class="physics-control" hidden>
+        <label for="physics-bin">Muon p<sub>T</sub> bin</label>
+        <input id="physics-bin" type="range" min="0" max="9" value="8">
+        <output for="physics-bin"></output>
+      </div>
+    </article>
+    <article class="physics-chapter" id="physics-observables" data-graphic="Two oppositely charged muon tracks cross concentric tracker layers. The example dimuon mass is 20 GeV.">
+      <h3><span aria-hidden="true">04</span> Detector observables</h3>
+    </article>
+    <article class="physics-chapter" id="physics-analysis" data-graphic="Logistic regression decision boundary separating synthetic signal and background using muon isolation and track quality">
+      <h3><span aria-hidden="true">05</span> Data analysis</h3>
+      <div class="physics-control" hidden>
+        <label for="physics-threshold">Signal threshold</label>
+        <input id="physics-threshold" type="range" min="20" max="80" step="5" value="50">
+        <output for="physics-threshold"></output>
+      </div>
+    </article>
+  </div>
+</section>

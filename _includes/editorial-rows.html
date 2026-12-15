@@ -1,0 +1,12 @@
+<h3 id="{{ include.section.id }}">{{ include.section.label | default: include.section.title | escape }}</h3>
+{% for item in include.section.items %}
+  <div class="row">
+    <time>{{ item.date | escape }}</time>
+    <div>
+      {{ item.title | escape }}
+      <span>{{ item.meta | escape }}</span>
+      {% for detail in item.details %}<span>{{ detail | escape }}</span>{% endfor %}
+    </div>
+    <div>{% for link in item.links %}<a href="{{ link.url | escape }}">{{ link.label | escape }} ↗</a>{% endfor %}</div>
+  </div>
+{% endfor %}
